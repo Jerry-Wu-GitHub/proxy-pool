@@ -1,0 +1,79 @@
+"""
+Base abstractions for providers.
+"""
+
+from abc import ABC
+from typing import ClassVar, Optional, Self, Union
+
+import httpx
+from httpx import AsyncClient
+from yarl import URL
+
+
+class BaseProvider(ABC):
+    """
+    Abstract base class for all providers.
+    """
+
+    # 默认的 Base URL
+    DEFAULT_BASE_URL: ClassVar[URL]
+
+    def __init__(
+        self,
+        base_url: Optional[Union[str, URL]] = None,
+        *,
+        http_client: Optional[AsyncClient] = None,
+        **kwargs
+    ):
+        """
+        Args:
+            base_url: The base URL of the provider.
+            http_client: An HTTP‑client object with the same methods
+                as `httpx.AsyncClient.request`, used for sending network requests.
+            kwargs: The initialization parameters passed to `http_client`.
+        """
+        if not base_url:
+            base_url = self.DEFAULT_BASE_URL
+        self.base_url: URL = URL(base_url)
+
+        # HTTP Client
+        self._http_client_is_local: bool = http_client is None
+        if self._http_client_is_local:
+            http_client = AsyncClient(**kwargs)
+        self._http_client = http_client
+
+
+    async def __aenter__(self) -> Self:
+        if self._http_client_is_local:
+            await self._http_client.__aenter__()
+        return self
+
+
+    async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
+        if self._http_client_is_local:
+            await self._http_client.__aexit__(exc_type, exc_val, exc_tb)
+
+
+    async def aclose(self) -> None:
+        """Close the client within the instance."""
+        if self._http_client_is_local:
+            await self._http_client.aclose()
+
+
+    def get_url(self, subpath: Optional[str] = None) -> URL:
+        """
+        拼接完整的 URL。
+        """
+        if subpath is None:
+            return self.base_url
+        return self.base_url / subpath
+
+
+    async def request(self, subpath: Optional[str] = None, **kwargs) -> httpx.Response:
+        """
+        用该客户端发送请求。
+        """
+        if "url" not in kwargs or subpath is not None:
+            kwargs["url"] = self.get_url(subpath)
+        response = await self._http_client.request(**kwargs)
+        return response
