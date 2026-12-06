@@ -63,10 +63,18 @@ class BaseProvider(ABC):
     def get_url(self, subpath: Optional[str] = None) -> URL:
         """
         拼接完整的 URL。
+
+        `subpath` 可以携带查询字符串（如 ``"list?api=1&num=10"``）。
+        查询部分需单独解析：直接用 `URL.__truediv__` 拼接会把 ``?``
+        编码成 ``%3F``，导致查询参数失效。
         """
         if subpath is None:
             return self.base_url
-        return self.base_url / subpath
+        subpath_url = URL(subpath)
+        url = self.base_url / subpath_url.path
+        if subpath_url.query_string:
+            url = url.with_query(subpath_url.query_string)
+        return url
 
 
     async def request(self, subpath: Optional[str] = None, **kwargs) -> httpx.Response:
