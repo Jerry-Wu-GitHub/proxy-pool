@@ -13,9 +13,10 @@ from dotenv import load_dotenv
 from .constants import (
     DEFAULT_DATA_DIR,
     DEFAULT_IP_INFO_CACHE_TTL,
+    DEFAULT_PROXY_TTL,
 )
 
-load_dotenv()
+load_dotenv(override=True)
 
 
 EnvValue = TypeVar("EnvValue")
@@ -55,6 +56,15 @@ def getenv(
     return value
 
 
+def getenv_first(*names: str) -> str | None:
+    """按顺序读取环境变量，返回第一个非空值。"""
+    for name in names:
+        value = getenv(name, None)
+        if value:
+            return value
+    return None
+
+
 def str2path(s: str) -> Path:
     """将字符串解析为绝对路径。
 
@@ -64,11 +74,11 @@ def str2path(s: str) -> Path:
     return Path(s).expanduser().resolve()
 
 
-
 # ==== 读取环境变量 ====
 
 _DATA_DIR: Path = getenv("DATA_DIR", DEFAULT_DATA_DIR, str2path)
 _IP_INFO_CACHE_TTL: float = getenv("IP_CACHE_TTL", DEFAULT_IP_INFO_CACHE_TTL, float)
+_PROXY_TTL: float = getenv("PROXY_TTL", DEFAULT_PROXY_TTL, float)
 
 
 @dataclass
@@ -77,6 +87,9 @@ class Config:
 
     所有字段的默认值来自环境变量，环境变量未设置时回退到
     :mod:`constants` 中定义的常量。
+
+    Provider 的 base_url 可通过 ``{ID}_BASE_URL`` 形式的环境变量覆盖，
+    例如 ``HTTP_BIN_BASE_URL``。
 
     请通过 :func:`get_config` 获取全局唯一实例。
     """
@@ -90,3 +103,60 @@ class Config:
         default=_IP_INFO_CACHE_TTL,
         metadata={"description": "IP 信息缓存时长（秒）"}
     )
+
+    proxy_ttl: float = field(
+        default=_PROXY_TTL,
+        metadata={"description": "Proxy 过期时长（秒）"}
+    )
+
+    socket_fetcher_base_url: str | None = field(
+        default_factory=lambda: getenv("SOCKET_FETCHER_BASE_URL", None),
+        metadata={"description": "SocketFetcher 的 base_url（SOCKET_FETCHER_BASE_URL）"}
+    )
+
+    eight_nine_ip_base_url: str | None = field(
+        default_factory=lambda: getenv("EIGHT_NINE_IP_BASE_URL", None),
+        metadata={"description": "89IP 的 base_url（EIGHT_NINE_IP_BASE_URL）"}
+    )
+
+    geo_node_base_url: str | None = field(
+        default_factory=lambda: getenv("GEO_NODE_BASE_URL", None),
+        metadata={"description": "GeoNode 的 base_url（GEO_NODE_BASE_URL）"}
+    )
+
+    http_bin_base_url: str | None = field(
+        default_factory=lambda: getenv("HTTP_BIN_BASE_URL", None),
+        metadata={"description": "HttpBin 的 base_url（HTTP_BIN_BASE_URL）"}
+    )
+
+    ip_api_base_url: str | None = field(
+        default_factory=lambda: getenv("IP_API_BASE_URL", None),
+        metadata={"description": "ip-api.com 的 base_url（IP_API_BASE_URL）"}
+    )
+
+    ip2_location_base_url: str | None = field(
+        default_factory=lambda: getenv_first(
+            "IP2_LOCATION_BASE_URL",
+            "IP_2_LOCATION_BASE_URL",
+            "IP2LOCATION_BASE_URL",
+        ),
+        metadata={"description": "ip2location.io 的 base_url（IP2_LOCATION_BASE_URL）"}
+    )
+
+    ip_data_base_url: str | None = field(
+        default_factory=lambda: getenv("IP_DATA_BASE_URL", None),
+        metadata={"description": "ipdata.info 的 base_url（IP_DATA_BASE_URL）"}
+    )
+
+    def get_provider_base_url(self, provider_id: str) -> str | None:
+        """
+        获取指定 ID 的 Provider 的 base_url 配置。
+
+        Args:
+            provider_id: Provider 的 `id`，如 ``"HTTP_BIN"``。
+
+        Returns:
+            配置的 base_url；未配置时返回 `None`。
+        """
+        value = getattr(self, f"{provider_id.lower()}_base_url", None)
+        return str(value) if value else None

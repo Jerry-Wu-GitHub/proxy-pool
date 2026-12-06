@@ -31,6 +31,8 @@ class HttpBin(BaseChecker):
     避免每次检测都额外发起一次直连请求。
     """
 
+    id: ClassVar[str] = "HTTP_BIN"
+
     DEFAULT_BASE_URL = URL("https://httpbin.org/")
 
     # 直连出口 IP 的缓存时间（秒）

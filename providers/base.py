@@ -9,11 +9,16 @@ import httpx
 from httpx import AsyncClient
 from yarl import URL
 
+from ..common import get_config
+
 
 class BaseProvider(ABC):
     """
     Abstract base class for all providers.
     """
+
+    # Provider 的唯一标识，用于查找配置，如 "HTTP_BIN"
+    id: ClassVar[str]
 
     # 默认的 Base URL
     DEFAULT_BASE_URL: ClassVar[URL]
@@ -27,11 +32,16 @@ class BaseProvider(ABC):
     ):
         """
         Args:
-            base_url: The base URL of the provider.
+            base_url: The base URL of the provider. 缺省时优先使用配置项
+                ``{ID}_BASE_URL``，没有配置时回退到 `DEFAULT_BASE_URL`。
             http_client: An HTTP‑client object with the same methods
                 as `httpx.AsyncClient.request`, used for sending network requests.
             kwargs: The initialization parameters passed to `http_client`.
         """
+        if not base_url:
+            provider_id = getattr(self, "id", None)
+            if provider_id:
+                base_url = get_config().get_provider_base_url(provider_id)
         if not base_url:
             base_url = self.DEFAULT_BASE_URL
         self.base_url: URL = URL(base_url)

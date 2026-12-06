@@ -2,7 +2,7 @@
 基于 ipdata.info 的 IP 情报补全器。
 """
 
-from typing import override
+from typing import ClassVar, override
 
 from yarl import URL
 
@@ -16,6 +16,8 @@ class IpData(BaseEnricher):
 
     该接口目前无需 API Key，但免费额度有限，高频调用可能被限流。
     """
+
+    id: ClassVar[str] = "IP_DATA"
 
     DEFAULT_BASE_URL = URL("https://ipdata.info/")
 

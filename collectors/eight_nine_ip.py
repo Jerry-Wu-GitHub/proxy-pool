@@ -18,6 +18,8 @@ class EightNineIp(SocketFetcher):
     交由后续检测环节筛选出真正可用的组合。
     """
 
+    id: ClassVar[str] = "EIGHT_NINE_IP"
+
     DEFAULT_BASE_URL = URL("https://www.89ip.cn/")
 
     # 15 分钟

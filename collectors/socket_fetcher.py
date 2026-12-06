@@ -25,6 +25,8 @@ class SocketFetcher(BaseCollector):
     交由后续检测环节筛选出真正可用的组合。
     """
 
+    id: ClassVar[str] = "SOCKET_FETCHER"
+
     # 默认要 GET 的路径；子类必须定义
     DEFAULT_SUB_PATH: ClassVar[str]
 

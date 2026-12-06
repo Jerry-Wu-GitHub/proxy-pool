@@ -3,7 +3,7 @@ GeoNode 公共代理列表采集器。
 """
 
 import logging
-from typing import override
+from typing import ClassVar, override
 
 from yarl import URL
 
@@ -21,6 +21,8 @@ class GeoNode(BaseCollector):
     接口返回 JSON，其中 ``data`` 列表的每一项包含 ``ip``、``port``
     以及 ``protocols``（该代理支持的协议列表）。
     """
+
+    id: ClassVar[str] = "GEO_NODE"
 
     DEFAULT_BASE_URL = URL("https://proxylist.geonode.com/")
 

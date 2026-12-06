@@ -2,7 +2,7 @@
 基于 ip2location.io 的 IP 情报补全器。
 """
 
-from typing import Optional, override
+from typing import ClassVar, Optional, override
 
 from yarl import URL
 
@@ -17,6 +17,8 @@ class Ip2Location(BaseEnricher):
     免费额度无需 API Key（约 1000 次/天），但字段较少且不含地区代码；
     如需更高额度或完整字段，可在构造时传入 `api_key`。
     """
+
+    id: ClassVar[str] = "IP2_LOCATION"
 
     DEFAULT_BASE_URL = URL("https://api.ip2location.io/")
 

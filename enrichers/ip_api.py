@@ -2,7 +2,7 @@
 基于 ip-api.com 的 IP 情报补全器。
 """
 
-from typing import override
+from typing import ClassVar, override
 
 from yarl import URL
 
@@ -17,6 +17,8 @@ class IpApi(BaseEnricher):
     注意：免费接口仅支持 HTTP，且有频率限制（约 45 次/分钟），
     超限时数据源会返回 `status == "fail"`。
     """
+
+    id: ClassVar[str] = "IP_API"
 
     DEFAULT_BASE_URL = URL("http://ip-api.com/")
 
