@@ -74,6 +74,7 @@ class BaseProvider(ABC):
         用该客户端发送请求。
         """
         if "url" not in kwargs or subpath is not None:
-            kwargs["url"] = self.get_url(subpath)
+            # httpx 只接受字符串或自身的 URL，因此这里显式转换 yarl.URL
+            kwargs["url"] = str(self.get_url(subpath))
         response = await self._http_client.request(**kwargs)
         return response
