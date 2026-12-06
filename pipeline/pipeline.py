@@ -13,7 +13,16 @@ from functools import lru_cache
 from typing import Any
 
 from ..checkers import BaseChecker, HttpBin
-from ..collectors import BaseCollector, EightNineIp, GeoNode
+from ..collectors import (
+    BaseCollector,
+    EightNineIp,
+    GeoNode,
+    Monosans,
+    Proxifly,
+    ShiftyTR,
+    TheSpeedX,
+    Vakhov,
+)
 from ..common import get_config
 from ..data_models import Proxy
 from ..db import Database, get_database
@@ -119,7 +128,15 @@ class ProxyPipeline:
 
     @staticmethod
     def _default_collectors() -> list[BaseCollector]:
-        return [EightNineIp(), GeoNode()]
+        return [
+            EightNineIp(),
+            GeoNode(),
+            TheSpeedX(),
+            Monosans(),
+            ShiftyTR(),
+            Proxifly(),
+            Vakhov(),
+        ]
 
     @staticmethod
     def _default_checkers() -> list[BaseChecker]:

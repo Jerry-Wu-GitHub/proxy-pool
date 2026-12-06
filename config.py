@@ -124,6 +124,31 @@ class Config:
         metadata={"description": "GeoNode 的 base_url（GEO_NODE_BASE_URL）"}
     )
 
+    the_speed_x_base_url: str | None = field(
+        default_factory=lambda: getenv("THE_SPEED_X_BASE_URL", None),
+        metadata={"description": "TheSpeedX 的 base_url（THE_SPEED_X_BASE_URL）"}
+    )
+
+    monosans_base_url: str | None = field(
+        default_factory=lambda: getenv("MONOSANS_BASE_URL", None),
+        metadata={"description": "monosans 的 base_url（MONOSANS_BASE_URL）"}
+    )
+
+    shifty_tr_base_url: str | None = field(
+        default_factory=lambda: getenv("SHIFTY_TR_BASE_URL", None),
+        metadata={"description": "ShiftyTR 的 base_url（SHIFTY_TR_BASE_URL）"}
+    )
+
+    proxifly_base_url: str | None = field(
+        default_factory=lambda: getenv("PROXIFLY_BASE_URL", None),
+        metadata={"description": "Proxifly 的 base_url（PROXIFLY_BASE_URL）"}
+    )
+
+    vakhov_base_url: str | None = field(
+        default_factory=lambda: getenv("VAKHOV_BASE_URL", None),
+        metadata={"description": "vakhov 的 base_url（VAKHOV_BASE_URL）"}
+    )
+
     http_bin_base_url: str | None = field(
         default_factory=lambda: getenv("HTTP_BIN_BASE_URL", None),
         metadata={"description": "HttpBin 的 base_url（HTTP_BIN_BASE_URL）"}
