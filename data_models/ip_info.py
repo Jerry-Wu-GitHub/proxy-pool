@@ -2,8 +2,9 @@
 IP 情报数据模型：地理位置、运营商、自治系统号等。
 """
 
-from typing import Optional
+import time
 from dataclasses import dataclass, field
+from typing import Optional
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,5 +92,12 @@ class IpInfo:
         default=None,
         metadata={
             "description": "自治系统号（ASN，如 AS4134）。"
+        }
+    )
+
+    updated_at: float = field(
+        default_factory=time.time,
+        metadata={
+            "description": "信息更新时间戳（秒）。"
         }
     )

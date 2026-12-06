@@ -1,2 +1,3 @@
 httpx[socks]
 yarl
+python-dotenv

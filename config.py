@@ -1,0 +1,92 @@
+"""
+配置
+"""
+
+import os
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import TypeVar
+
+from dotenv import load_dotenv
+
+from .constants import (
+    DEFAULT_DATA_DIR,
+    DEFAULT_IP_INFO_CACHE_TTL,
+)
+
+load_dotenv()
+
+
+EnvValue = TypeVar("EnvValue")
+
+def getenv(
+    name: str,
+    default: EnvValue,
+    convert: Callable[[str], EnvValue] | None = None,
+    *,
+    ignore_exception: bool = True
+) -> EnvValue:
+    """
+    读取并转换环境变量为指定类型。
+
+    Args:
+        name: 环境变量名。
+        default: 当环境变量值为 None、空字符串，或者转换失败且 ignore_exception=True 时返回。
+        convert: 将非空字符串转换为目标类型的可调用对象。
+        ignore_exception: 如果为 True，则在 convert 转换失败时返回 default。
+    """
+    value: str | None = os.getenv(name)
+
+    # 值为 None 或 空
+    if not value:
+        return default
+
+    if convert:
+        # 提供了转换器，尝试转换
+        try:
+            return convert(value)
+        except Exception:
+            # 转换失败
+            if ignore_exception:
+                return default
+            raise
+
+    return value
+
+
+def str2path(s: str) -> Path:
+    """将字符串解析为绝对路径。
+
+    Returns:
+        展开 ``~`` 并解析后的绝对路径对象。
+    """
+    return Path(s).expanduser().resolve()
+
+
+
+# ==== 读取环境变量 ====
+
+_DATA_DIR: Path = getenv("DATA_DIR", DEFAULT_DATA_DIR, str2path)
+_IP_INFO_CACHE_TTL: float = getenv("IP_CACHE_TTL", DEFAULT_IP_INFO_CACHE_TTL, float)
+
+
+@dataclass
+class Config:
+    """项目全局配置。
+
+    所有字段的默认值来自环境变量，环境变量未设置时回退到
+    :mod:`constants` 中定义的常量。
+
+    请通过 :func:`get_config` 获取全局唯一实例。
+    """
+
+    data_dir: Path = field(
+        default=_DATA_DIR,
+        metadata={"description": "持久化数据存放目录"}
+    )
+
+    ip_info_cache_ttl: float = field(
+        default=_IP_INFO_CACHE_TTL,
+        metadata={"description": "IP 信息缓存时长（秒）"}
+    )
