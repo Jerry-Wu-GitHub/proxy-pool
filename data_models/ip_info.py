@@ -31,17 +31,24 @@ class IpInfo:
         }
     )
 
+    region: Optional[str] = field(
+        default=None,
+        metadata={
+            "description": "省/州等一级行政区划（名称）。"
+        }
+    )
+
+    region_code: Optional[str] = field(
+        default=None,
+        metadata={
+            "description": "省/州等一级行政区划（代码）。"
+        }
+    )
+
     city: Optional[str] = field(
         default=None,
         metadata={
             "description": "城市名称。"
-        }
-    )
-
-    region: Optional[str] = field(
-        default=None,
-        metadata={
-            "description": "省/州等一级行政区划。"
         }
     )
 
