@@ -185,7 +185,7 @@ proxies = await pipeline.get_proxies(limit=50)
 await pipeline.aclose()
 ```
 
-`ProxyPipeline` 的常用参数：`check_concurrency`（默认 50）、`enrich_concurrency`（默认 10）、`queue_size`（默认 10000）、`recheck_batch`（默认 200）、`cleanup_interval`（默认 300 秒）。
+`ProxyPipeline` 的常用参数：`check_concurrency`（默认 200，可由 `CHECK_CONCURRENCY` 配置）、`enrich_concurrency`（默认 10）、`queue_size`（默认 10000）、`recheck_batch`（默认 200）、`cleanup_interval`（默认 300 秒）。
 
 ## 配置
 
@@ -196,6 +196,8 @@ await pipeline.aclose()
 | `DATA_DIR` | `./data` | 持久化数据目录（SQLite 文件位于 `<DATA_DIR>/proxy-pool.db`） |
 | `IP_CACHE_TTL` | `86400` | IP 情报缓存时长（秒） |
 | `PROXY_TTL` | `600` | 代理状态有效期（秒），过期后重新检测 |
+| `CHECK_CONCURRENCY` | `200` | 检测并发数 |
+| `CHECK_TIMEOUT` | `8` | 单次检测请求的超时时间（秒） |
 
 各 Provider 的 `base_url` 可用 `{ID}_BASE_URL` 形式覆盖：
 

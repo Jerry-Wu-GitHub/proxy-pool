@@ -11,6 +11,8 @@ from typing import TypeVar
 from dotenv import load_dotenv
 
 from .constants import (
+    DEFAULT_CHECK_CONCURRENCY,
+    DEFAULT_CHECK_TIMEOUT,
     DEFAULT_DATA_DIR,
     DEFAULT_IP_INFO_CACHE_TTL,
     DEFAULT_PROXY_TTL,
@@ -79,6 +81,12 @@ def str2path(s: str) -> Path:
 _DATA_DIR: Path = getenv("DATA_DIR", DEFAULT_DATA_DIR, str2path)
 _IP_INFO_CACHE_TTL: float = getenv("IP_CACHE_TTL", DEFAULT_IP_INFO_CACHE_TTL, float)
 _PROXY_TTL: float = getenv("PROXY_TTL", DEFAULT_PROXY_TTL, float)
+_CHECK_CONCURRENCY: int = getenv(
+    "CHECK_CONCURRENCY",
+    DEFAULT_CHECK_CONCURRENCY,
+    int,
+)
+_CHECK_TIMEOUT: float = getenv("CHECK_TIMEOUT", DEFAULT_CHECK_TIMEOUT, float)
 
 
 @dataclass
@@ -107,6 +115,16 @@ class Config:
     proxy_ttl: float = field(
         default=_PROXY_TTL,
         metadata={"description": "Proxy 过期时长（秒）"}
+    )
+
+    check_concurrency: int = field(
+        default=_CHECK_CONCURRENCY,
+        metadata={"description": "代理检测并发数"}
+    )
+
+    check_timeout: float = field(
+        default=_CHECK_TIMEOUT,
+        metadata={"description": "单次检测请求的超时时间（秒）"}
     )
 
     socket_fetcher_base_url: str | None = field(

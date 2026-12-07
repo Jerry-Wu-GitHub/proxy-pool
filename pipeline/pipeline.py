@@ -43,7 +43,6 @@ from .enricher import EnricherPool
 logger = logging.getLogger(__name__)
 
 
-DEFAULT_CHECK_CONCURRENCY = 50
 DEFAULT_ENRICH_CONCURRENCY = 10
 DEFAULT_QUEUE_SIZE = 10000
 DEFAULT_RECHECK_BATCH = 200
@@ -72,7 +71,7 @@ class ProxyPipeline:
         enrichers: Sequence[BaseEnricher] | None = None,
         database: Database | None = None,
         *,
-        check_concurrency: int = DEFAULT_CHECK_CONCURRENCY,
+        check_concurrency: int | None = None,
         enrich_concurrency: int = DEFAULT_ENRICH_CONCURRENCY,
         queue_size: int = DEFAULT_QUEUE_SIZE,
         recheck_batch: int = DEFAULT_RECHECK_BATCH,
@@ -84,12 +83,18 @@ class ProxyPipeline:
             checkers: 检测器集合；缺省时使用内置检测器。
             enrichers: 补全器集合；缺省时使用内置补全器。
             database: 数据库；缺省时使用全局单例。
-            check_concurrency: 检测并发数。
+            check_concurrency: 检测并发数；缺省时使用配置项
+                `CHECK_CONCURRENCY`（默认 200）。
             enrich_concurrency: 补全并发数。
             queue_size: 检测队列与补全队列的容量。
             recheck_batch: 每轮最多重新检测的过期代理数。
             cleanup_interval: 清理过期 IP 情报的间隔（秒）。
         """
+        config = get_config()
+
+        if check_concurrency is None:
+            check_concurrency = config.check_concurrency
+
         if check_concurrency <= 0:
             raise ValueError("check_concurrency 必须大于 0")
         if enrich_concurrency <= 0:
@@ -114,7 +119,6 @@ class ProxyPipeline:
             database=self._database,
         )
 
-        config = get_config()
         self._proxy_ttl = config.proxy_ttl
         self._ip_info_ttl = config.ip_info_cache_ttl
 
