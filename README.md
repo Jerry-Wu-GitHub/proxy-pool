@@ -208,6 +208,15 @@ await pipeline.aclose()
 | ShiftyTR | `SHIFTY_TR_BASE_URL` | `https://raw.githubusercontent.com/` |
 | Proxifly | `PROXIFLY_BASE_URL` | `https://raw.githubusercontent.com/` |
 | vakhov | `VAKHOV_BASE_URL` | `https://raw.githubusercontent.com/` |
+| ALIILAPRO | `ALIILAPRO_BASE_URL` | `https://raw.githubusercontent.com/` |
+| iplocate | `IP_LOCATE_BASE_URL` | `https://raw.githubusercontent.com/` |
+| mmpx12 | `MMPX12_BASE_URL` | `https://raw.githubusercontent.com/` |
+| RoosterKid | `ROOSTER_KID_BASE_URL` | `https://raw.githubusercontent.com/` |
+| ZloiUser | `ZLOI_USER_BASE_URL` | `https://raw.githubusercontent.com/` |
+| DatabayLabs | `DATABAY_LABS_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Hookzof | `HOOKZOF_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Sunny9577 | `SUNNY_9577_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Zaeem20 | `ZAEEM20_BASE_URL` | `https://raw.githubusercontent.com/` |
 | SocketFetcher | `SOCKET_FETCHER_BASE_URL` | —（未启用） |
 | HttpBin | `HTTP_BIN_BASE_URL` | `https://httpbin.org/` |
 | ip-api | `IP_API_BASE_URL` | `http://ip-api.com/` |
@@ -218,7 +227,7 @@ await pipeline.aclose()
 
 ## 内置 Provider
 
-- **采集器**：`EightNineIp`、`GeoNode`、`TheSpeedX`、`Monosans`、`ShiftyTR`、`Proxifly`、`Vakhov`（`SocketFetcher` 需显式配置使用）
+- **采集器**：`EightNineIp`、`GeoNode`、`TheSpeedX`、`Monosans`、`ShiftyTR`、`Proxifly`、`Vakhov`、`Aliilapro`、`IpLocate`、`Mmpx12`、`RoosterKid`、`ZloiUser`、`DatabayLabs`、`Hookzof`、`Sunny9577`、`Zaeem20`（`SocketFetcher` 需显式配置使用）
 - **检测器**：`HttpBin`（根据 `origin`、请求头与直连出口 IP 判定匿名级别）
 - **补全器**：`IpApi`、`Ip2Location`、`IpData`
 

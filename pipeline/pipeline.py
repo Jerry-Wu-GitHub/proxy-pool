@@ -14,14 +14,23 @@ from typing import Any
 
 from ..checkers import BaseChecker, HttpBin
 from ..collectors import (
+    Aliilapro,
     BaseCollector,
+    DatabayLabs,
     EightNineIp,
     GeoNode,
+    Hookzof,
+    IpLocate,
+    Mmpx12,
     Monosans,
     Proxifly,
+    RoosterKid,
     ShiftyTR,
+    Sunny9577,
     TheSpeedX,
     Vakhov,
+    Zaeem20,
+    ZloiUser,
 )
 from ..common import get_config
 from ..data_models import Proxy
@@ -136,6 +145,15 @@ class ProxyPipeline:
             ShiftyTR(),
             Proxifly(),
             Vakhov(),
+            Aliilapro(),
+            IpLocate(),
+            Mmpx12(),
+            RoosterKid(),
+            ZloiUser(),
+            DatabayLabs(),
+            Hookzof(),
+            Sunny9577(),
+            Zaeem20(),
         ]
 
     @staticmethod

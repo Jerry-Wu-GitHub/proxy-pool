@@ -149,6 +149,51 @@ class Config:
         metadata={"description": "vakhov 的 base_url（VAKHOV_BASE_URL）"}
     )
 
+    aliilapro_base_url: str | None = field(
+        default_factory=lambda: getenv("ALIILAPRO_BASE_URL", None),
+        metadata={"description": "ALIILAPRO 的 base_url（ALIILAPRO_BASE_URL）"}
+    )
+
+    ip_locate_base_url: str | None = field(
+        default_factory=lambda: getenv("IP_LOCATE_BASE_URL", None),
+        metadata={"description": "iplocate 的 base_url（IP_LOCATE_BASE_URL）"}
+    )
+
+    mmpx12_base_url: str | None = field(
+        default_factory=lambda: getenv("MMPX12_BASE_URL", None),
+        metadata={"description": "mmpx12 的 base_url（MMPX12_BASE_URL）"}
+    )
+
+    rooster_kid_base_url: str | None = field(
+        default_factory=lambda: getenv("ROOSTER_KID_BASE_URL", None),
+        metadata={"description": "RoosterKid 的 base_url（ROOSTER_KID_BASE_URL）"}
+    )
+
+    zloi_user_base_url: str | None = field(
+        default_factory=lambda: getenv("ZLOI_USER_BASE_URL", None),
+        metadata={"description": "ZloiUser 的 base_url（ZLOI_USER_BASE_URL）"}
+    )
+
+    databay_labs_base_url: str | None = field(
+        default_factory=lambda: getenv("DATABAY_LABS_BASE_URL", None),
+        metadata={"description": "DatabayLabs 的 base_url（DATABAY_LABS_BASE_URL）"}
+    )
+
+    hookzof_base_url: str | None = field(
+        default_factory=lambda: getenv("HOOKZOF_BASE_URL", None),
+        metadata={"description": "Hookzof 的 base_url（HOOKZOF_BASE_URL）"}
+    )
+
+    sunny_9577_base_url: str | None = field(
+        default_factory=lambda: getenv("SUNNY_9577_BASE_URL", None),
+        metadata={"description": "Sunny9577 的 base_url（SUNNY_9577_BASE_URL）"}
+    )
+
+    zaeem20_base_url: str | None = field(
+        default_factory=lambda: getenv("ZAEEM20_BASE_URL", None),
+        metadata={"description": "Zaeem20 的 base_url（ZAEEM20_BASE_URL）"}
+    )
+
     http_bin_base_url: str | None = field(
         default_factory=lambda: getenv("HTTP_BIN_BASE_URL", None),
         metadata={"description": "HttpBin 的 base_url（HTTP_BIN_BASE_URL）"}

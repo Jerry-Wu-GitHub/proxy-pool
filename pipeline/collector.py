@@ -49,6 +49,7 @@ async def collect(
             try:
                 async for proxy in collector:
                     await queue.put(proxy)
+                    await asyncio.sleep(0)
             except asyncio.CancelledError:
                 raise
             except Exception:
