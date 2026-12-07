@@ -6,7 +6,7 @@ import asyncio
 import logging
 import re
 import time
-from typing import ClassVar, Optional, override
+from typing import ClassVar, override
 
 import httpx
 from yarl import URL
@@ -73,7 +73,7 @@ class HttpBin(BaseChecker):
         super().__init__(*args, **kwargs)
 
         # 直连出口 IP 缓存
-        self._public_ips: Optional[frozenset[str]] = None
+        self._public_ips: frozenset[str] | None = None
         self._public_ips_expire_at: float = 0.0
         self._public_ips_lock = asyncio.Lock()
 
@@ -98,8 +98,17 @@ class HttpBin(BaseChecker):
 
         started_at = time.perf_counter()
         try:
-            async with client:
+            # SOCKS5 握手不受 httpx 的 connect 超时约束，用外层超时兜底，
+            # 避免代理挂起时永久占用检测协程
+            async with asyncio.timeout(self._timeout * 2):
                 response = await client.get(str(self.get_url("get")))
+        except TimeoutError:
+            logger.debug("代理 %s 检测超时", proxy, exc_info=True)
+            return ProxyStatus(
+                reachable=True,
+                usable=False,
+                response_time_ms=(time.perf_counter() - started_at) * 1000,
+            )
         except (httpx.ConnectError, httpx.ConnectTimeout, httpx.UnsupportedProtocol):
             # TCP 层未能连上代理
             logger.debug("代理 %s 不可达", proxy, exc_info=True)
@@ -112,6 +121,22 @@ class HttpBin(BaseChecker):
                 usable=False,
                 response_time_ms=(time.perf_counter() - started_at) * 1000,
             )
+        except Exception:
+            # 某些 SOCKS5 代理会返回畸形握手响应（socksio.ProtocolError）等，
+            # 不能让单个代理的异常中断检测流程
+            logger.debug("代理 %s 检测失败", proxy, exc_info=True)
+            return ProxyStatus(
+                reachable=True,
+                usable=False,
+                response_time_ms=(time.perf_counter() - started_at) * 1000,
+            )
+        finally:
+            # 关闭连接同样可能挂起，限制耗时，避免拖垮检测协程
+            try:
+                async with asyncio.timeout(5):
+                    await client.aclose()
+            except Exception:
+                logger.debug("关闭代理 %s 的客户端失败", proxy, exc_info=True)
 
         response_time_ms = (time.perf_counter() - started_at) * 1000
         payload = self._parse_payload(response)
@@ -234,7 +259,7 @@ class HttpBin(BaseChecker):
 
 
     @staticmethod
-    def _parse_payload(response: httpx.Response) -> Optional[dict]:
+    def _parse_payload(response: httpx.Response) -> dict | None:
         """解析 httpbin 响应；状态码、JSON 或字段结构不符合预期时返回 `None`。"""
         if not response.is_success:
             return None

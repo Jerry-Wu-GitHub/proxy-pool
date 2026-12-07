@@ -224,6 +224,17 @@ await pipeline.aclose()
 | Prxchk | `PRXCHK_BASE_URL` | `https://raw.githubusercontent.com/` |
 | B4rc0deTm | `B4RC0DE_TM_BASE_URL` | `https://raw.githubusercontent.com/` |
 | SpysMe | `SPYS_ME_BASE_URL` | `https://spys.me/` |
+| ProxySpace | `PROXY_SPACE_BASE_URL` | `https://proxyspace.pro/` |
+| OfficialPutuid | `OFFICIAL_PUTUID_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Anonym0usWork1221 | `ANONYM0US_WORK_1221_BASE_URL` | `https://raw.githubusercontent.com/` |
+| ProxyListDownload | `PROXY_LIST_DOWNLOAD_BASE_URL` | `https://www.proxy-list.download/` |
+| Rdavydov | `RDAVYDOV_BASE_URL` | `https://raw.githubusercontent.com/` |
+| ProxyScrape | `PROXY_SCRAPE_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Elliottophellia | `ELLIOTTOPHELLIA_BASE_URL` | `https://raw.githubusercontent.com/` |
+| VannDev | `VANN_DEV_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Argh94 | `ARGH94_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Dpangestuw | `DPANGESTUW_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Themiralay | `THEMIRALAY_BASE_URL` | `https://raw.githubusercontent.com/` |
 | SocketFetcher | `SOCKET_FETCHER_BASE_URL` | —（未启用） |
 | HttpBin | `HTTP_BIN_BASE_URL` | `https://httpbin.org/` |
 | ip-api | `IP_API_BASE_URL` | `http://ip-api.com/` |
@@ -234,7 +245,7 @@ await pipeline.aclose()
 
 ## 内置 Provider
 
-- **采集器**：`EightNineIp`、`GeoNode`、`TheSpeedX`、`Monosans`、`ShiftyTR`、`Proxifly`、`Vakhov`、`Aliilapro`、`IpLocate`、`Mmpx12`、`RoosterKid`、`ZloiUser`、`DatabayLabs`、`Hookzof`、`Sunny9577`、`Zaeem20`、`Jetkai`、`Proxy4Parsing`、`Prxchk`、`B4rc0deTm`、`SpysMe`（`SocketFetcher` 需显式配置使用）
+- **采集器**：`EightNineIp`、`GeoNode`、`TheSpeedX`、`Monosans`、`ShiftyTR`、`Proxifly`、`Vakhov`、`Aliilapro`、`IpLocate`、`Mmpx12`、`RoosterKid`、`ZloiUser`、`DatabayLabs`、`Hookzof`、`Sunny9577`、`Zaeem20`、`Jetkai`、`Proxy4Parsing`、`Prxchk`、`B4rc0deTm`、`SpysMe`、`ProxySpace`、`OfficialPutuid`、`Anonym0usWork1221`、`ProxyListDownload`、`Rdavydov`、`ProxyScrape`、`Elliottophellia`、`VannDev`、`Argh94`、`Dpangestuw`、`Themiralay`（`SocketFetcher` 需显式配置使用）
 - **检测器**：`HttpBin`（根据 `origin`、请求头与直连出口 IP 判定匿名级别）
 - **补全器**：`IpApi`、`Ip2Location`、`IpData`
 

@@ -237,6 +237,67 @@ class Config:
         metadata={"description": "SpysMe 的 base_url（SPYS_ME_BASE_URL）"}
     )
 
+    proxy_space_base_url: str | None = field(
+        default_factory=lambda: getenv("PROXY_SPACE_BASE_URL", None),
+        metadata={"description": "ProxySpace 的 base_url（PROXY_SPACE_BASE_URL）"}
+    )
+
+    official_putuid_base_url: str | None = field(
+        default_factory=lambda: getenv("OFFICIAL_PUTUID_BASE_URL", None),
+        metadata={"description": "OfficialPutuid 的 base_url（OFFICIAL_PUTUID_BASE_URL）"}
+    )
+
+    anonym0us_work_1221_base_url: str | None = field(
+        default_factory=lambda: getenv("ANONYM0US_WORK_1221_BASE_URL", None),
+        metadata={
+            "description": "Anonym0usWork1221 的 base_url（ANONYM0US_WORK_1221_BASE_URL）"
+        }
+    )
+
+    proxy_list_download_base_url: str | None = field(
+        default_factory=lambda: getenv("PROXY_LIST_DOWNLOAD_BASE_URL", None),
+        metadata={
+            "description": "ProxyListDownload 的 base_url（PROXY_LIST_DOWNLOAD_BASE_URL）"
+        }
+    )
+
+    rdavydov_base_url: str | None = field(
+        default_factory=lambda: getenv("RDAVYDOV_BASE_URL", None),
+        metadata={"description": "Rdavydov 的 base_url（RDAVYDOV_BASE_URL）"}
+    )
+
+    proxy_scrape_base_url: str | None = field(
+        default_factory=lambda: getenv("PROXY_SCRAPE_BASE_URL", None),
+        metadata={"description": "ProxyScrape 的 base_url（PROXY_SCRAPE_BASE_URL）"}
+    )
+
+    elliottophellia_base_url: str | None = field(
+        default_factory=lambda: getenv("ELLIOTTOPHELLIA_BASE_URL", None),
+        metadata={
+            "description": "Elliottophellia 的 base_url（ELLIOTTOPHELLIA_BASE_URL）"
+        }
+    )
+
+    vann_dev_base_url: str | None = field(
+        default_factory=lambda: getenv("VANN_DEV_BASE_URL", None),
+        metadata={"description": "VannDev 的 base_url（VANN_DEV_BASE_URL）"}
+    )
+
+    argh94_base_url: str | None = field(
+        default_factory=lambda: getenv("ARGH94_BASE_URL", None),
+        metadata={"description": "Argh94 的 base_url（ARGH94_BASE_URL）"}
+    )
+
+    dpangestuw_base_url: str | None = field(
+        default_factory=lambda: getenv("DPANGESTUW_BASE_URL", None),
+        metadata={"description": "Dpangestuw 的 base_url（DPANGESTUW_BASE_URL）"}
+    )
+
+    themiralay_base_url: str | None = field(
+        default_factory=lambda: getenv("THEMIRALAY_BASE_URL", None),
+        metadata={"description": "Themiralay 的 base_url（THEMIRALAY_BASE_URL）"}
+    )
+
     http_bin_base_url: str | None = field(
         default_factory=lambda: getenv("HTTP_BIN_BASE_URL", None),
         metadata={"description": "HttpBin 的 base_url（HTTP_BIN_BASE_URL）"}

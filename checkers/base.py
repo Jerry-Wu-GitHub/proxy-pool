@@ -6,6 +6,7 @@ from abc import abstractmethod
 from typing import ClassVar
 
 from httpx import AsyncClient
+from httpx import Proxy as HttpxProxy
 from yarl import URL
 
 from ..common import get_config, get_ssl_context
@@ -64,9 +65,18 @@ class BaseChecker(BaseProvider):
             ValueError: 代理 URL 的协议不受支持（如 httpcore 不支持 SOCKS4）。
             ImportError: 缺少 SOCKS 支持所需的依赖（``httpx[socks]``）。
         """
-        # httpx 只接受字符串或自身的 URL，因此这里显式转换 yarl.URL
+        proxy_url = proxy.url
+        # HTTPS 代理需要与代理本身建立 TLS。显式传入复用的 SSLContext，
+        # 否则 httpcore 会为每次检测创建默认 SSLContext（在 Windows 上
+        # 会重新加载系统证书，开销极大）。
+        proxy_config: str | HttpxProxy = str(proxy_url)
+        if proxy_url.scheme == "https":
+            proxy_config = HttpxProxy(
+                str(proxy_url),
+                ssl_context=get_ssl_context(),
+            )
         return AsyncClient(
-            proxy=str(proxy.url),
+            proxy=proxy_config,
             timeout=self._timeout,
             follow_redirects=True,
             # 检测必须真正经过指定代理，不能被环境变量中的代理覆盖
