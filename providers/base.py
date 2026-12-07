@@ -3,13 +3,13 @@ Base abstractions for providers.
 """
 
 from abc import ABC
-from typing import ClassVar, Optional, Self, Union
+from typing import ClassVar, Self
 
 import httpx
 from httpx import AsyncClient
 from yarl import URL
 
-from ..common import get_config
+from ..common import get_config, get_ssl_context
 
 
 class BaseProvider(ABC):
@@ -25,9 +25,9 @@ class BaseProvider(ABC):
 
     def __init__(
         self,
-        base_url: Optional[Union[str, URL]] = None,
+        base_url: str | URL | None = None,
         *,
-        http_client: Optional[AsyncClient] = None,
+        http_client: AsyncClient | None = None,
         **kwargs
     ):
         """
@@ -49,6 +49,8 @@ class BaseProvider(ABC):
         # HTTP Client
         self._http_client_is_local: bool = http_client is None
         if self._http_client_is_local:
+            # 复用全局 SSLContext，避免每个客户端重复加载 CA 证书
+            kwargs.setdefault("verify", get_ssl_context())
             http_client = AsyncClient(**kwargs)
         self._http_client = http_client
 
@@ -70,7 +72,7 @@ class BaseProvider(ABC):
             await self._http_client.aclose()
 
 
-    def get_url(self, subpath: Optional[str] = None) -> URL:
+    def get_url(self, subpath: str | None = None) -> URL:
         """
         拼接完整的 URL。
 
@@ -87,7 +89,7 @@ class BaseProvider(ABC):
         return url
 
 
-    async def request(self, subpath: Optional[str] = None, **kwargs) -> httpx.Response:
+    async def request(self, subpath: str | None = None, **kwargs) -> httpx.Response:
         """
         用该客户端发送请求。
         """

@@ -8,7 +8,7 @@ from typing import ClassVar
 from httpx import AsyncClient
 from yarl import URL
 
-from ..common import get_config
+from ..common import get_config, get_ssl_context
 from ..data_models import Proxy, ProxyStatus
 from ..providers import BaseProvider
 
@@ -71,6 +71,8 @@ class BaseChecker(BaseProvider):
             follow_redirects=True,
             # 检测必须真正经过指定代理，不能被环境变量中的代理覆盖
             trust_env=False,
+            # 复用全局 SSLContext，避免每次检测都重复加载 CA 证书
+            verify=get_ssl_context(),
         )
 
 
