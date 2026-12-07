@@ -15,17 +15,22 @@ from typing import Any
 from ..checkers import BaseChecker, HttpBin
 from ..collectors import (
     Aliilapro,
+    B4rc0deTm,
     BaseCollector,
     DatabayLabs,
     EightNineIp,
     GeoNode,
     Hookzof,
     IpLocate,
+    Jetkai,
     Mmpx12,
     Monosans,
     Proxifly,
+    Proxy4Parsing,
+    Prxchk,
     RoosterKid,
     ShiftyTR,
+    SpysMe,
     Sunny9577,
     TheSpeedX,
     Vakhov,
@@ -158,6 +163,11 @@ class ProxyPipeline:
             Hookzof(),
             Sunny9577(),
             Zaeem20(),
+            Jetkai(),
+            Proxy4Parsing(),
+            Prxchk(),
+            B4rc0deTm(),
+            SpysMe(),
         ]
 
     @staticmethod

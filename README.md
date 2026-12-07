@@ -219,6 +219,11 @@ await pipeline.aclose()
 | Hookzof | `HOOKZOF_BASE_URL` | `https://raw.githubusercontent.com/` |
 | Sunny9577 | `SUNNY_9577_BASE_URL` | `https://raw.githubusercontent.com/` |
 | Zaeem20 | `ZAEEM20_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Jetkai | `JETKAI_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Proxy4Parsing | `PROXY4PARSING_BASE_URL` | `https://raw.githubusercontent.com/` |
+| Prxchk | `PRXCHK_BASE_URL` | `https://raw.githubusercontent.com/` |
+| B4rc0deTm | `B4RC0DE_TM_BASE_URL` | `https://raw.githubusercontent.com/` |
+| SpysMe | `SPYS_ME_BASE_URL` | `https://spys.me/` |
 | SocketFetcher | `SOCKET_FETCHER_BASE_URL` | —（未启用） |
 | HttpBin | `HTTP_BIN_BASE_URL` | `https://httpbin.org/` |
 | ip-api | `IP_API_BASE_URL` | `http://ip-api.com/` |
@@ -229,7 +234,7 @@ await pipeline.aclose()
 
 ## 内置 Provider
 
-- **采集器**：`EightNineIp`、`GeoNode`、`TheSpeedX`、`Monosans`、`ShiftyTR`、`Proxifly`、`Vakhov`、`Aliilapro`、`IpLocate`、`Mmpx12`、`RoosterKid`、`ZloiUser`、`DatabayLabs`、`Hookzof`、`Sunny9577`、`Zaeem20`（`SocketFetcher` 需显式配置使用）
+- **采集器**：`EightNineIp`、`GeoNode`、`TheSpeedX`、`Monosans`、`ShiftyTR`、`Proxifly`、`Vakhov`、`Aliilapro`、`IpLocate`、`Mmpx12`、`RoosterKid`、`ZloiUser`、`DatabayLabs`、`Hookzof`、`Sunny9577`、`Zaeem20`、`Jetkai`、`Proxy4Parsing`、`Prxchk`、`B4rc0deTm`、`SpysMe`（`SocketFetcher` 需显式配置使用）
 - **检测器**：`HttpBin`（根据 `origin`、请求头与直连出口 IP 判定匿名级别）
 - **补全器**：`IpApi`、`Ip2Location`、`IpData`
 

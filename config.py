@@ -212,6 +212,31 @@ class Config:
         metadata={"description": "Zaeem20 的 base_url（ZAEEM20_BASE_URL）"}
     )
 
+    jetkai_base_url: str | None = field(
+        default_factory=lambda: getenv("JETKAI_BASE_URL", None),
+        metadata={"description": "Jetkai 的 base_url（JETKAI_BASE_URL）"}
+    )
+
+    proxy4parsing_base_url: str | None = field(
+        default_factory=lambda: getenv("PROXY4PARSING_BASE_URL", None),
+        metadata={"description": "Proxy4Parsing 的 base_url（PROXY4PARSING_BASE_URL）"}
+    )
+
+    prxchk_base_url: str | None = field(
+        default_factory=lambda: getenv("PRXCHK_BASE_URL", None),
+        metadata={"description": "Prxchk 的 base_url（PRXCHK_BASE_URL）"}
+    )
+
+    b4rc0de_tm_base_url: str | None = field(
+        default_factory=lambda: getenv("B4RC0DE_TM_BASE_URL", None),
+        metadata={"description": "B4rc0deTm 的 base_url（B4RC0DE_TM_BASE_URL）"}
+    )
+
+    spys_me_base_url: str | None = field(
+        default_factory=lambda: getenv("SPYS_ME_BASE_URL", None),
+        metadata={"description": "SpysMe 的 base_url（SPYS_ME_BASE_URL）"}
+    )
+
     http_bin_base_url: str | None = field(
         default_factory=lambda: getenv("HTTP_BIN_BASE_URL", None),
         metadata={"description": "HttpBin 的 base_url（HTTP_BIN_BASE_URL）"}
